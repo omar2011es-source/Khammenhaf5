@@ -1,0 +1,6 @@
+{
+  "name": "خمنها في 5",
+  "description": "لعبة تخمين عربية بـ 5 تلميحات متدرجة، 12 قسماً و600+ سؤال مع وضع فردي ومنافسة محلية ولعب أونلاين.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
