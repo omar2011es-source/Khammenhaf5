@@ -5,6 +5,9 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-apk:
     runs-on: ubuntu-latest
@@ -40,10 +43,6 @@ jobs:
             yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
             "$SDKMANAGER" "platforms;android-37.0" "build-tools;37.0.0" || true
           fi
-          echo "Installed platforms:"
-          ls "$SDK_DIR/platforms" || true
-          echo "Installed build-tools:"
-          ls "$SDK_DIR/build-tools" || true
 
       - name: Prepare debug keystore
         shell: bash
@@ -96,3 +95,17 @@ jobs:
           name: khamnha-fi-5-apk
           path: app/build/outputs/apk/debug/app-debug.apk
           retention-days: 30
+
+      - name: Publish direct APK to GitHub Releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk khamnha-fi-5.apk
+          if gh release view latest >/dev/null 2>&1; then
+            gh release upload latest khamnha-fi-5.apk --clobber
+          else
+            gh release create latest khamnha-fi-5.apk \
+              --title "خمنها في 5 - APK" \
+              --notes "اضغط على ملف khamnha-fi-5.apk بالأسفل لتحميل اللعبة مباشرة وتثبيتها على أندرويد."
+          fi
